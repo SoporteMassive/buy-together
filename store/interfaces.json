@@ -1,0 +1,16 @@
+{
+  "buy-together": {
+    "composition": "blocks",
+    "component": "BuyTogether",
+    "allowed": ["buy-together-item"]
+  },
+  "buy-together-item": {
+    "composition": "blocks",
+    "component": "BuyTogetherItem",
+    "allowed": ["product-summary", "add-to-cart-button"]
+  },
+  "buy-together-text": {
+    "composition": "blocks",
+    "component": "BuyTogetherText"
+  }
+}

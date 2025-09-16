@@ -1,0 +1,110 @@
+.buyTogether {
+  width: 100%;
+}
+
+.buyTogetherItem {
+  display: grid;
+  grid-template: 1fr max-content/ 1fr;
+}
+
+.buyTogether__section {
+  display: grid;
+  grid-template: 1fr / max-content 1fr max-content;
+}
+
+.buyTogether__article {
+  display: grid;
+  place-items: center;
+}
+
+.buyTogether__icon {
+  color: #dd0009;
+}
+
+.buyTogether__section:first-child {
+  padding-inline: 3.5rem;
+}
+.buyTogether__section:last-child {
+  padding-inline: 3.5rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid #bcbdbc;
+  min-height: 63px;
+}
+.buyTogether__section :global(.vtex-button) {
+  width: 145px;
+  height: 35px;
+  border-radius: 4px;
+  border: 1px solid #dd0009;
+  background-color: #fff;
+}
+
+.buyTogether__section :global(.vtex-button__label) {
+  padding: 0;
+}
+
+.buyTogether__section :global(.vtex-add-to-cart-button-0-x-buttonText) {
+  text-transform: none;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18.62px;
+  text-align: center;
+  color: #dd0009;
+}
+
+.buyTogether__discount,
+.buyTogether__buyTogether {
+  min-width: 203px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.buyTogether__discount .paragraph,
+.buyTogether__buyTogether .paragraph {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 21.28px;
+  text-align: left;
+  color: #000;
+}
+
+.buyTogether__buyTogether .currencyContainer {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 21.28px;
+  text-align: left;
+  color: #dd0009;
+}
+
+.buyTogether__price {
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+}
+
+@media screen and (width <= 48rem) {
+  .buyTogether__section:last-child,
+  .buyTogether__section:first-child {
+    padding-inline: 1rem;
+  }
+  .buyTogether__section:last-child {
+    padding-block: 0.5rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .buyTogether__discount,
+  .buyTogether__buyTogether {
+    min-width: unset;
+    width: 100%;
+  }
+  .buyTogether__price {
+    width: 100%;
+  }
+  .buyTogether__section :global(.vtex-button) {
+    width: 100%;
+  }
+}

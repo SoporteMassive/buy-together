@@ -1,0 +1,57 @@
+{
+  "name": "buy-together",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "lint": "eslint --ext js,jsx,ts,tsx .",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json}\"",
+    "lint:locales": "intl-equalizer",
+    "test": "cd ./react && yarn test",
+    "release:patch": "npx standard-version && npm run postrelease",
+    "release:initial": "npx standard-version --first-release && npm run postrelease",
+    "release:minor": "npx standard-version --release-as minor && npm run postrelease",
+    "release:major": "npx standard-version --release-as major && npm run postrelease",
+    "release:tags": "git push --follow-tags origin develop",
+    "postrelease": "npm run release:tags && vtex publish --verbose"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged",
+      "commit-msg": "npx commitlint --edit $1"
+    }
+  },
+  "lint-staged": {
+    "*.{ts,js,tsx,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,graphql,gql}": [
+      "prettier --write"
+    ],
+    "*.json": [
+      "prettier --write"
+    ],
+    "messages/*.json": [
+      "yarn lint:locales"
+    ]
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.3.0",
+    "@commitlint/config-conventional": "^19.2.2",
+    "@vtex/danger": "^0.2.9",
+    "@vtex/intl-equalizer": "^2.5.1",
+    "@vtex/prettier-config": "^1.0.0",
+    "eslint": "^9.6.0",
+    "eslint-config-vtex": "^15.1.0",
+    "eslint-config-vtex-react": "^9.1.0",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.7",
+    "prettier": "^3.3.2",
+    "typescript": "^3.9.6"
+  },
+  "version": "0.0.7",
+  "intl-equalizer": {
+    "referenceLocale": "en",
+    "localeDirectory": "messages"
+  }
+}

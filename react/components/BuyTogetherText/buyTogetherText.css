@@ -1,0 +1,33 @@
+.buyTogetherText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 131px;
+  width: 100%;
+  height: 27px;
+  gap: 10px;
+  border-radius: 4px;
+  background: #dead001a;
+  border: 1px solid #dead00;
+  margin-block-end: 0.5rem;
+}
+
+.buyTogetherText .currencyContainer,
+.buyTogetherText .paragraph {
+  width: max-content;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 13.3px;
+  text-align: left;
+  color: #423401;
+}
+
+.buyTogetherText[data-product='buy-together'] {
+  background: #dd0009;
+  border: none;
+}
+.buyTogetherText[data-product='buy-together'] .currencyContainer,
+.buyTogetherText[data-product='buy-together'] .paragraph {
+  color: #fff;
+}
